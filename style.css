@@ -200,6 +200,23 @@ h1, h2, h3, .brand, #menu a, .button {
   margin-top: 20px;
 }
 
+/* ===== FILMS PAGE ===== */
+.film-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 videos per row, try 2 for larger videos */
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.film-row iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;      /* standard video shape, so nothing gets cut off */
+  height: auto;
+  border: 0;
+  border-radius: 8px;
+  display: block;
+}
+
 .photo-row img {
   width: 100%;
   height: auto;                 /* makes every photo the same height */
@@ -316,4 +333,5 @@ h1, h2, h3, .brand, #menu a, .button {
   .hero h2 {white-space: normal; }
   .hero-layout { flex-direction: column;}
   .about-layout { grid-template-columns: 1fr; }
+  .film-row { grid-template-columns: 1fr; }
 }
