@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trailhead Weather - Legacy V</title>
+
+  <!-- Fonts from Google Fonts (same as the rest of the site) -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Site design first (menu bar, colors), then the weather page design -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="weather.css">
+</head>
+<body>
+
+  <!-- ===== TOP MENU (same as your other pages, with WEATHER added) ===== -->
+  <header id="top-bar">
+    <a class="brand" href="index.html">LEGACY V</a>
+
+    <button id="menu-button">&#9776;</button>
+
+    <nav id="menu">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="films.html">FILMS</a>
+      <a href="photos.html">PHOTOS</a>
+      <a href="gear.html">GEAR</a>
+      <a href="weather.html">WEATHER</a>
+    </nav>
+  </header>
+
+  <!-- ===== THE WEATHER APP ===== -->
+  <div class="weather-page">
+
+    <!-- Top of the app: title and search box -->
+    <header class="weather-header">
+      <h1>🌲 Trailhead Weather</h1>
+      <p>Know the conditions before you head out.</p>
+
+      <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Search a city, like Bozeman" onkeydown="checkEnter(event)">
+        <button id="searchButton" onclick="searchCity()">Search</button>
+      </div>
+
+      <!-- Loading and error messages show up here -->
+      <p id="message"></p>
+    </header>
+
+    <main class="weather-main">
+
+      <!-- Weather right now (hidden until we have data) -->
+      <section id="currentSection" class="panel hidden">
+        <h2 id="cityName"></h2>
+
+        <div class="current-top">
+          <span id="currentIcon" class="big-icon"></span>
+          <div>
+            <p id="currentTemp" class="big-temp"></p>
+            <p id="currentText"></p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">💨 Wind</span>
+            <span id="currentWind" class="stat-value"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">🌧️ Precipitation</span>
+            <span id="currentRain" class="stat-value"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">❄️ Snowfall</span>
+            <span id="currentSnow" class="stat-value"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">💧 Humidity</span>
+            <span id="currentHumidity" class="stat-value"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14-day forecast (hidden until we have data) -->
+      <section id="forecastSection" class="panel hidden">
+        <h2>14-Day Forecast</h2>
+        <p class="hint">Pick what you want to see:</p>
+
+        <div class="option-buttons">
+          <button id="btn-temp" class="option-button active" onclick="changeOption('temp')">🌡️ Temperature</button>
+          <button id="btn-rain" class="option-button" onclick="changeOption('rain')">🌧️ Precipitation</button>
+          <button id="btn-snow" class="option-button" onclick="changeOption('snow')">❄️ Snow</button>
+          <button id="btn-wind" class="option-button" onclick="changeOption('wind')">💨 Wind</button>
+        </div>
+
+        <!-- A short summary of the 14 days shows up here -->
+        <p id="forecastSummary" class="summary"></p>
+
+        <!-- The 14 day cards are added here by JavaScript -->
+        <div id="forecastGrid" class="forecast-grid"></div>
+      </section>
+
+    </main>
+
+    <footer class="weather-footer">
+      <p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+    </footer>
+
+  </div>
+
+  <!-- script.js runs the menu button. weather.js runs the weather app. -->
+  <script src="script.js"></script>
+  <script src="weather.js"></script>
+</body>
+</html>
